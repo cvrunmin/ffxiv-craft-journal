@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Local caches (pnpm store / npm cache are redirected here by .npmrc)
+.cache/
+
+# Raw FFXIV sheet exports (~32 MB). They are game data, not source: keep them
+# out of git and regenerate them from the client with the extraction tool.
+tool/data_processor/sheets/
+tool/data_processor/schemas/

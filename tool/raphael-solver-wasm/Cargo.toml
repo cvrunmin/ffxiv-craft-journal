@@ -1,0 +1,18 @@
+[package]
+name = "ffxiv-craft-solver-wasm"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+raphael-sim = { git = "https://github.com/KonaeAkira/raphael-rs", tag = "v0.29.3" }
+raphael-solver = { git = "https://github.com/KonaeAkira/raphael-rs", tag = "v0.29.3" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+strum = "0.27"
+
+[patch.crates-io]
+web-time = { path = "../web-time-stub" }

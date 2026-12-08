@@ -1,0 +1,812 @@
+{
+ "10119": {
+  "kind": "seals"
+ },
+ "45917": {
+  "kind": "fishing"
+ },
+ "45922": {
+  "kind": "fishing"
+ },
+ "45928": {
+  "kind": "fishing"
+ },
+ "45934": {
+  "kind": "fishing"
+ },
+ "10113": {
+  "kind": "seals"
+ },
+ "10115": {
+  "kind": "seals"
+ },
+ "6164": {
+  "kind": "fate"
+ },
+ "10117": {
+  "kind": "seals"
+ },
+ "23371": {
+  "kind": "tribeMerchant"
+ },
+ "23372": {
+  "kind": "merchant"
+ },
+ "6155": {
+  "kind": "fate"
+ },
+ "10112": {
+  "kind": "seals"
+ },
+ "10114": {
+  "kind": "seals"
+ },
+ "10116": {
+  "kind": "seals"
+ },
+ "10118": {
+  "kind": "seals"
+ },
+ "22694": {
+  "kind": "friendly"
+ },
+ "22695": {
+  "kind": "friendly"
+ },
+ "22696": {
+  "kind": "friendly"
+ },
+ "22697": {
+  "kind": "friendly"
+ },
+ "22698": {
+  "kind": "friendly"
+ },
+ "22699": {
+  "kind": "friendly"
+ },
+ "22700": {
+  "kind": "friendly"
+ },
+ "22701": {
+  "kind": "friendly"
+ },
+ "22702": {
+  "kind": "friendly"
+ },
+ "22703": {
+  "kind": "friendly"
+ },
+ "22704": {
+  "kind": "friendly"
+ },
+ "22705": {
+  "kind": "friendly"
+ },
+ "22706": {
+  "kind": "friendly"
+ },
+ "22707": {
+  "kind": "friendly"
+ },
+ "22708": {
+  "kind": "friendly"
+ },
+ "22709": {
+  "kind": "friendly"
+ },
+ "22710": {
+  "kind": "friendly"
+ },
+ "22711": {
+  "kind": "friendly"
+ },
+ "22712": {
+  "kind": "friendly"
+ },
+ "22713": {
+  "kind": "friendly"
+ },
+ "22714": {
+  "kind": "friendly"
+ },
+ "22715": {
+  "kind": "friendly"
+ },
+ "22716": {
+  "kind": "friendly"
+ },
+ "22717": {
+  "kind": "friendly"
+ },
+ "22718": {
+  "kind": "friendly"
+ },
+ "22719": {
+  "kind": "friendly"
+ },
+ "23172": {
+  "kind": "friendly"
+ },
+ "28204": {
+  "kind": "merchant"
+ },
+ "28205": {
+  "kind": "merchant"
+ },
+ "28206": {
+  "kind": "merchant"
+ },
+ "28207": {
+  "kind": "merchant"
+ },
+ "28208": {
+  "kind": "merchant"
+ },
+ "30503": {
+  "kind": "merchant"
+ },
+ "30504": {
+  "kind": "merchant"
+ },
+ "30505": {
+  "kind": "merchant"
+ },
+ "30506": {
+  "kind": "merchant"
+ },
+ "30507": {
+  "kind": "merchant"
+ },
+ "31146": {
+  "kind": "friendly"
+ },
+ "31148": {
+  "kind": "friendly"
+ },
+ "31150": {
+  "kind": "friendly"
+ },
+ "31152": {
+  "kind": "friendly"
+ },
+ "31154": {
+  "kind": "friendly"
+ },
+ "31156": {
+  "kind": "friendly"
+ },
+ "31158": {
+  "kind": "friendly"
+ },
+ "31160": {
+  "kind": "friendly"
+ },
+ "31162": {
+  "kind": "friendly"
+ },
+ "31164": {
+  "kind": "friendly"
+ },
+ "31166": {
+  "kind": "friendly"
+ },
+ "31168": {
+  "kind": "friendly"
+ },
+ "31170": {
+  "kind": "friendly"
+ },
+ "31172": {
+  "kind": "friendly"
+ },
+ "31174": {
+  "kind": "friendly"
+ },
+ "31176": {
+  "kind": "friendly"
+ },
+ "31178": {
+  "kind": "friendly"
+ },
+ "31180": {
+  "kind": "friendly"
+ },
+ "31182": {
+  "kind": "friendly"
+ },
+ "33194": {
+  "kind": "scrips"
+ },
+ "33195": {
+  "kind": "scrips"
+ },
+ "33196": {
+  "kind": "scrips"
+ },
+ "33197": {
+  "kind": "scrips"
+ },
+ "33198": {
+  "kind": "scrips"
+ },
+ "33199": {
+  "kind": "scrips"
+ },
+ "33200": {
+  "kind": "scrips"
+ },
+ "33201": {
+  "kind": "scrips"
+ },
+ "33202": {
+  "kind": "scrips"
+ },
+ "33203": {
+  "kind": "scrips"
+ },
+ "33204": {
+  "kind": "scrips"
+ },
+ "33205": {
+  "kind": "scrips"
+ },
+ "33206": {
+  "kind": "scrips"
+ },
+ "33207": {
+  "kind": "scrips"
+ },
+ "33208": {
+  "kind": "scrips"
+ },
+ "33209": {
+  "kind": "scrips"
+ },
+ "33234": {
+  "kind": "merchant"
+ },
+ "33235": {
+  "kind": "merchant"
+ },
+ "33236": {
+  "kind": "merchant"
+ },
+ "33237": {
+  "kind": "merchant"
+ },
+ "33238": {
+  "kind": "merchant"
+ },
+ "36674": {
+  "kind": "merchant"
+ },
+ "36675": {
+  "kind": "merchant"
+ },
+ "36676": {
+  "kind": "merchant"
+ },
+ "36677": {
+  "kind": "merchant"
+ },
+ "36678": {
+  "kind": "merchant"
+ },
+ "38825": {
+  "kind": "merchant"
+ },
+ "38826": {
+  "kind": "merchant"
+ },
+ "38827": {
+  "kind": "merchant"
+ },
+ "38828": {
+  "kind": "merchant"
+ },
+ "38829": {
+  "kind": "merchant"
+ },
+ "38842": {
+  "kind": "friendly"
+ },
+ "38844": {
+  "kind": "friendly"
+ },
+ "38846": {
+  "kind": "friendly"
+ },
+ "38848": {
+  "kind": "friendly"
+ },
+ "38850": {
+  "kind": "friendly"
+ },
+ "38852": {
+  "kind": "friendly"
+ },
+ "38854": {
+  "kind": "friendly"
+ },
+ "38856": {
+  "kind": "friendly"
+ },
+ "38858": {
+  "kind": "friendly"
+ },
+ "38860": {
+  "kind": "friendly"
+ },
+ "38862": {
+  "kind": "friendly"
+ },
+ "38864": {
+  "kind": "friendly"
+ },
+ "38866": {
+  "kind": "friendly"
+ },
+ "38868": {
+  "kind": "friendly"
+ },
+ "38870": {
+  "kind": "friendly"
+ },
+ "38872": {
+  "kind": "friendly"
+ },
+ "38874": {
+  "kind": "friendly"
+ },
+ "38876": {
+  "kind": "friendly"
+ },
+ "38878": {
+  "kind": "friendly"
+ },
+ "38880": {
+  "kind": "friendly"
+ },
+ "38882": {
+  "kind": "friendly"
+ },
+ "38884": {
+  "kind": "friendly"
+ },
+ "38886": {
+  "kind": "friendly"
+ },
+ "38888": {
+  "kind": "friendly"
+ },
+ "41073": {
+  "kind": "merchant"
+ },
+ "41074": {
+  "kind": "merchant"
+ },
+ "41075": {
+  "kind": "merchant"
+ },
+ "41076": {
+  "kind": "merchant"
+ },
+ "41077": {
+  "kind": "merchant"
+ },
+ "44860": {
+  "kind": "merchant"
+ },
+ "44861": {
+  "kind": "merchant"
+ },
+ "44862": {
+  "kind": "merchant"
+ },
+ "44863": {
+  "kind": "merchant"
+ },
+ "44864": {
+  "kind": "merchant"
+ },
+ "8052": {
+  "kind": "friendly"
+ },
+ "8053": {
+  "kind": "friendly"
+ },
+ "8054": {
+  "kind": "friendly"
+ },
+ "8055": {
+  "kind": "friendly"
+ },
+ "8056": {
+  "kind": "friendly"
+ },
+ "8057": {
+  "kind": "friendly"
+ },
+ "8058": {
+  "kind": "friendly"
+ },
+ "8059": {
+  "kind": "friendly"
+ },
+ "8060": {
+  "kind": "friendly"
+ },
+ "8061": {
+  "kind": "friendly"
+ },
+ "8062": {
+  "kind": "friendly"
+ },
+ "8063": {
+  "kind": "friendly"
+ },
+ "8064": {
+  "kind": "friendly"
+ },
+ "8065": {
+  "kind": "friendly"
+ },
+ "8066": {
+  "kind": "friendly"
+ },
+ "8067": {
+  "kind": "friendly"
+ },
+ "8068": {
+  "kind": "friendly"
+ },
+ "8069": {
+  "kind": "friendly"
+ },
+ "8070": {
+  "kind": "friendly"
+ },
+ "8071": {
+  "kind": "friendly"
+ },
+ "8072": {
+  "kind": "friendly"
+ },
+ "8073": {
+  "kind": "friendly"
+ },
+ "8074": {
+  "kind": "friendly"
+ },
+ "8075": {
+  "kind": "friendly"
+ },
+ "8076": {
+  "kind": "friendly"
+ },
+ "8077": {
+  "kind": "friendly"
+ },
+ "8078": {
+  "kind": "friendly"
+ },
+ "8079": {
+  "kind": "friendly"
+ },
+ "8080": {
+  "kind": "friendly"
+ },
+ "8081": {
+  "kind": "friendly"
+ },
+ "8082": {
+  "kind": "friendly"
+ },
+ "8083": {
+  "kind": "friendly"
+ },
+ "8084": {
+  "kind": "friendly"
+ },
+ "8085": {
+  "kind": "friendly"
+ },
+ "8086": {
+  "kind": "friendly"
+ },
+ "8087": {
+  "kind": "friendly"
+ },
+ "8088": {
+  "kind": "friendly"
+ },
+ "8089": {
+  "kind": "friendly"
+ },
+ "8090": {
+  "kind": "friendly"
+ },
+ "15746": {
+  "kind": "friendly"
+ },
+ "15747": {
+  "kind": "friendly"
+ },
+ "15748": {
+  "kind": "friendly"
+ },
+ "15749": {
+  "kind": "friendly"
+ },
+ "15750": {
+  "kind": "friendly"
+ },
+ "15751": {
+  "kind": "friendly"
+ },
+ "15752": {
+  "kind": "friendly"
+ },
+ "15753": {
+  "kind": "friendly"
+ },
+ "15754": {
+  "kind": "friendly"
+ },
+ "15755": {
+  "kind": "friendly"
+ },
+ "15756": {
+  "kind": "friendly"
+ },
+ "15757": {
+  "kind": "friendly"
+ },
+ "15758": {
+  "kind": "friendly"
+ },
+ "15759": {
+  "kind": "friendly"
+ },
+ "15760": {
+  "kind": "friendly"
+ },
+ "15761": {
+  "kind": "friendly"
+ },
+ "15762": {
+  "kind": "friendly"
+ },
+ "15763": {
+  "kind": "friendly"
+ },
+ "15764": {
+  "kind": "friendly"
+ },
+ "15765": {
+  "kind": "friendly"
+ },
+ "15766": {
+  "kind": "friendly"
+ },
+ "15767": {
+  "kind": "friendly"
+ },
+ "15768": {
+  "kind": "friendly"
+ },
+ "15769": {
+  "kind": "friendly"
+ },
+ "15770": {
+  "kind": "friendly"
+ },
+ "15771": {
+  "kind": "friendly"
+ },
+ "17877": {
+  "kind": "quest"
+ },
+ "17879": {
+  "kind": "quest"
+ },
+ "17881": {
+  "kind": "quest"
+ },
+ "17883": {
+  "kind": "quest"
+ },
+ "17885": {
+  "kind": "quest"
+ },
+ "17887": {
+  "kind": "quest"
+ },
+ "17889": {
+  "kind": "quest"
+ },
+ "17891": {
+  "kind": "quest"
+ },
+ "17893": {
+  "kind": "quest"
+ },
+ "17895": {
+  "kind": "quest"
+ },
+ "17897": {
+  "kind": "quest"
+ },
+ "17899": {
+  "kind": "quest"
+ },
+ "17901": {
+  "kind": "quest"
+ },
+ "17903": {
+  "kind": "quest"
+ },
+ "17905": {
+  "kind": "quest"
+ },
+ "17907": {
+  "kind": "quest"
+ },
+ "17909": {
+  "kind": "quest"
+ },
+ "17911": {
+  "kind": "quest"
+ },
+ "17913": {
+  "kind": "quest"
+ },
+ "17915": {
+  "kind": "quest"
+ },
+ "17917": {
+  "kind": "quest"
+ },
+ "17919": {
+  "kind": "quest"
+ },
+ "17921": {
+  "kind": "quest"
+ },
+ "17923": {
+  "kind": "quest"
+ },
+ "17925": {
+  "kind": "quest"
+ },
+ "17927": {
+  "kind": "quest"
+ },
+ "17929": {
+  "kind": "quest"
+ },
+ "17931": {
+  "kind": "quest"
+ },
+ "17933": {
+  "kind": "quest"
+ },
+ "17935": {
+  "kind": "quest"
+ },
+ "17937": {
+  "kind": "quest"
+ },
+ "17939": {
+  "kind": "quest"
+ },
+ "27236": {
+  "kind": "quest"
+ },
+ "27238": {
+  "kind": "quest"
+ },
+ "27244": {
+  "kind": "quest"
+ },
+ "27246": {
+  "kind": "quest"
+ },
+ "27252": {
+  "kind": "quest"
+ },
+ "27254": {
+  "kind": "quest"
+ },
+ "31136": {
+  "kind": "friendly"
+ },
+ "31138": {
+  "kind": "friendly"
+ },
+ "31140": {
+  "kind": "friendly"
+ },
+ "31142": {
+  "kind": "friendly"
+ },
+ "31144": {
+  "kind": "friendly"
+ },
+ "35835": {
+  "kind": "quest"
+ },
+ "35837": {
+  "kind": "quest"
+ },
+ "35839": {
+  "kind": "quest"
+ },
+ "35841": {
+  "kind": "quest"
+ },
+ "35843": {
+  "kind": "quest"
+ },
+ "35845": {
+  "kind": "quest"
+ },
+ "43935": {
+  "kind": "quest"
+ },
+ "43936": {
+  "kind": "quest"
+ },
+ "43937": {
+  "kind": "quest"
+ },
+ "43938": {
+  "kind": "quest"
+ },
+ "43939": {
+  "kind": "quest"
+ },
+ "43940": {
+  "kind": "quest"
+ },
+ "48233": {
+  "kind": "quest"
+ },
+ "48635": {
+  "kind": "wks"
+ },
+ "48641": {
+  "kind": "wks"
+ },
+ "48648": {
+  "kind": "wks"
+ },
+ "48653": {
+  "kind": "wks"
+ },
+ "48655": {
+  "kind": "wks"
+ },
+ "48675": {
+  "kind": "wks"
+ },
+ "48683": {
+  "kind": "wks"
+ },
+ "48684": {
+  "kind": "wks"
+ },
+ "48691": {
+  "kind": "wks"
+ },
+ "48697": {
+  "kind": "wks"
+ },
+ "48706": {
+  "kind": "wks"
+ },
+ "48725": {
+  "kind": "wks"
+ }
+}

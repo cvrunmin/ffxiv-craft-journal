@@ -1,0 +1,16 @@
+{
+  "name": "@ffxiv-craft-journal/data-processor",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Turns the raw FFXIV sheet exports in /sheets into the JSON assets consumed by the web app.",
+  "scripts": {
+    "test": "node --test --test-isolation=none \"test/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "inspect": "node src/cli.ts",
+    "build:data": "node src/build.ts"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3"
+  }
+}
