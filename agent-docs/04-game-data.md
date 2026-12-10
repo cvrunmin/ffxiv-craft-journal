@@ -273,11 +273,13 @@ cap = floor(ItemLevel[ilvl][stat] × BaseParam[stat].slotPercent[slot] / 1000)
 - 筆記篩選來自 `GatheringSubCategory`（`FolkloreBook` 名稱、`Division` 分組；列 2000 起），`GatheringType` 仍由「採集類型」篩選。沒有分類的素材歸「一般（未分類）」。
 - 地圖名用 `TerritoryType.PlaceName`（例如「庫爾札斯中央高地」），父地圖用 `PlaceNameRegion`（例如「庫爾札斯」）；同名的 Diadem 副本在地圖下拉合併為一個「雲冠群島」。
 - 釣魚（`GatheringType = 5`）未收錄；魚類明細在 `SpearfishingItem`，目前沒有匯出。
-- **沒有座標**：客戶端資料裡，帶道具的採集點沒有對應的 `Level` 列，無法還原 X/Y。
-- **不要引入社群座標**（使用者明確禁止）。
-- 因此採集筆記頁只能做到「哪個地圖、哪種點、等級、時窗」，不要承諾導航。
+- **座標**：`ExportedGatheringPoint` 以 `GatheringPointBase` 為 key，提供世界座標 `X/Y` 與 `Radius`。用 [xivapi MapCoordinates](https://github.com/xivapi/ffxiv-datamining/blob/master/docs/MapCoordinates.md) 的 pixel 公式
+  `pixel = (world + offset) / 100 * sizeFactor + 1024`，遊戲座標是 `pixel / sizeFactor * 2 + 1`。
+  **地圖標記不能用遊戲座標的百分比**：要用 `pixel / 2048 * 100`（2048×2048 composed map）。半徑同理 `radius * sizeFactor / 2048`。
+- **地圖圖像**：xivapi `https://v2.xivapi.com/api/asset/map/<Map.Id>`，例如 `s1f1/00`。929／939 沒有自己的 `Map` row，fallback 到同名「雲冠群島」的 `a2fx/00`。
+- **不要引入社群座標**（使用者明確禁止）；地圖座標只用來顯示標記，不做導航路徑，也不要承諾尋路。
 - **時間**：ET 1 小時＝175 真實秒、1 ET 日＝70 真實分鐘；`GatheringRarePopTimeTable.Duration` 的 `160` 是 HHMM 的「1:60」＝2 小時，不是 1.6 小時。頁首時鐘用 `eorzeaHours`／`formatEtNow`，前綴是 Lodestone 的 `\ue0db`（U+E0DB）。
-- **天氣**：`GatheringPointTransient` 只有 `GatheringRarePopTimeTable`、`EphemeralStartTime`、`EphemeralEndTime`，沒有天氣需求。傳說點只顯示時間窗，UI 標「天氣需自行確認」；不要假裝知道天氣。
+- **天氣**：`GatheringPointTransient` 只有 `GatheringRarePopTimeTable`、`EphemeralStartTime`、`EphemeralEndTime`，沒有天氣需求；UI 不顯示天氣。
 - 同一地點可能有多個 `GatheringPoint` 列（相同 map／place／level／type／時窗）；前端 `pointsForItem` 會去重，避免重複列與重複鬧鐘。
 
 ## 10. 刻意不做的資料

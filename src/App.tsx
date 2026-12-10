@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+import { GatheringAlarmHost } from "./components/GatheringAlarmHost.tsx";
 import { GatheringPage } from "./pages/GatheringPage.tsx";
 import { GearPage } from "./pages/GearPage.tsx";
 import { RecipesPage } from "./pages/RecipesPage.tsx";
@@ -119,6 +120,7 @@ export function App() {
       ) : null}
 
       <main className="app__main">
+        <GatheringAlarmHost />
         {route.tab === "gathering" ? (
           <GatheringPage
             key={window.location.hash}

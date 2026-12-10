@@ -1,18 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { EorzeaClock } from "../components/EorzeaClock.tsx";
-import { GatheringAlarmBanners } from "../components/GatheringAlarmBanners.tsx";
 import { GatheringListView } from "../components/GatheringListView.tsx";
 import { GatheringSearchView } from "../components/GatheringSearchView.tsx";
 import { loadGathering, loadGatheringItems } from "../data.ts";
-import type { AlarmEntry } from "../gathering/alarm.ts";
-import { pointsForItem } from "../gathering/data.ts";
-import {
-  GATHERING_LIST_EVENT,
-  loadTrackedItems,
-  type TrackedGatheringItem,
-} from "../gathering/storage.ts";
-import { useGatheringAlarms } from "../gathering/useGatheringAlarms.ts";
+import { useNow } from "../gathering/useNow.ts";
+import { useTrackedGatheringItems } from "../gathering/useTrackedGatheringItems.ts";
 import type { GatheringData, GatheringSearchItem } from "../types.ts";
 
 export type GatheringView = "search" | "list";
@@ -25,20 +18,6 @@ function parseItemId(): number | undefined {
   return Number.isInteger(id) && id > 0 ? id : undefined;
 }
 
-function useNow(): number {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const tick = () => setNow(Date.now());
-    const timer = window.setInterval(tick, 1000);
-    document.addEventListener("visibilitychange", tick);
-    return () => {
-      window.clearInterval(timer);
-      document.removeEventListener("visibilitychange", tick);
-    };
-  }, []);
-  return now;
-}
-
 interface GatheringPageProps {
   readonly view: GatheringView;
 }
@@ -46,8 +25,8 @@ interface GatheringPageProps {
 export function GatheringPage({ view }: GatheringPageProps) {
   const [items, setItems] = useState<GatheringSearchItem[]>();
   const [data, setData] = useState<GatheringData>();
-  const [tracked, setTracked] = useState<TrackedGatheringItem[]>(loadTrackedItems);
   const [error, setError] = useState<string>();
+  const { tracked, setTracked } = useTrackedGatheringItems();
   const now = useNow();
 
   useEffect(() => {
@@ -58,29 +37,6 @@ export function GatheringPage({ view }: GatheringPageProps) {
       })
       .catch((cause: unknown) => setError(String(cause)));
   }, []);
-
-  useEffect(() => {
-    const sync = () => setTracked(loadTrackedItems());
-    window.addEventListener(GATHERING_LIST_EVENT, sync);
-    return () => window.removeEventListener(GATHERING_LIST_EVENT, sync);
-  }, []);
-
-  const alarmEntries = useMemo<AlarmEntry[]>(() => {
-    if (items === undefined || data === undefined) return [];
-    const result: AlarmEntry[] = [];
-    for (const entry of tracked) {
-      const item = items.find((candidate) => candidate.id === entry.id);
-      if (item === undefined) continue;
-      result.push({
-        item,
-        points: pointsForItem(data, entry.id),
-        alarm: entry.alarm,
-      });
-    }
-    return result;
-  }, [items, data, tracked]);
-
-  const { alarms, dismiss } = useGatheringAlarms(alarmEntries, now);
 
   if (error !== undefined) {
     return (
@@ -103,7 +59,6 @@ export function GatheringPage({ view }: GatheringPageProps) {
       <div className="gathering-clock-row">
         <EorzeaClock now={now} />
       </div>
-      <GatheringAlarmBanners alarms={alarms} now={now} onDismiss={dismiss} />
       {view === "list" ? (
         <GatheringListView
           items={items}

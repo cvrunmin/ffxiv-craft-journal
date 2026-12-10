@@ -183,21 +183,30 @@ UI：
   筆記（`GatheringSubCategory` 的 `FolkloreBook`；`Division` 作 optgroup）、父地圖分組的地圖、
   等級 chips、常時／限時／傳說 chips，每頁 10／20／50。地圖下拉用 `<optgroup>` 依
   `PlaceNameRegion` 分組；同名 Diadem 只留一個「雲冠群島」選項，過濾時用名稱比對。
+- 搜尋結果排序在 ETL 的 `buildGatheringSearchList`：一般素材先按等級；有筆記分類的素材之後按
+  `GatheringSubCategory.Division` → `GatheringType` 0–3 → row id，對齊採集筆記順序。
 - 點一列在上方展開 `GatheringItemDetail`（地圖分組、每個點的時間窗、下一次本地時間／倒數、
   複製 `/alarm` 指令）；詳情頁不再顯示「可 HQ／不可 HQ」，有筆記分類的素材會顯示類別名稱。
+- 每個有座標的採集點有「查看地圖」按鈕，開 `GatheringMapPopup`：xivapi
+  `/api/asset/map/<Map.Id>`；標記位置用 `imageX/imageY`（2048×2048 圖片的百分比，
+  不是遊戲座標百分比），圈用 `radius`；929／939 的 Diadem 以同名「雲冠群島」fallback 到
+  `a2fx/00`。沒有導航路徑。
 - 點列可加入清單（預設鬧鐘開）；`MaterialPopup` 的「採集」區塊也有「加入採集清單」。
 - 清單頁由 `localStorage` 的 `ffxiv-craft-journal.gathering.v1` 還原（`{ items: [{ id, alarm }] }`），
   依「現在可採 → 下一次開始 → 常時」排序；每列有鬧鐘開關、移除、複製下一組時窗的遊戲指令。
-- 鬧鐘：`useGatheringAlarms` 每秒用 `now` 比對 `findDueAlarms`，開窗前 3 分鐘顯示 banner 並播放
-  Web Audio 音效；只在採集筆記頁面掛載時運作，沒有瀏覽器 Notification、沒有後端。已響過的
-  `(item, point, startAt)` 存在模組層級 Set，切換子頁籤不會重響。
+- 鬧鐘：`GatheringAlarmHost` 掛在 `App`，因此切到配方／模擬／配裝頁也會響。它用
+  `useTrackedGatheringItems` 監聽 localStorage，只有列表裡有開啟鬧鐘的項目時才載入採集資料；
+  `useGatheringAlarms` 每秒用 `now` 比對 `findDueAlarms`，開窗前 3 分鐘顯示 banner 並播放
+  Web Audio 音效。沒有瀏覽器 Notification、沒有後端；已響過的 `(item, point, startAt)` 存在
+  模組層級 Set，切換頁面不會重響。
 - 遊戲指令：每個時窗一行 `/alarm "<name>" et rp <HHMM> 3 se04`；`rp` 在每個 ET 日重複。
   名稱截到 10 字（社群回報的上限），多時窗加 ` 1`／` 2` 後綴。
 - 時間邏輯全部在 `src/gathering/time.ts`：`ET_HOUR_MS = 175_000`、`windowTiming`（含跨午夜）、
   `nextWindowAtPoint(s)`、`formatCountdown`、`inGameAlarmCommands`。`pointsForItem` 會把同一個
   地點／等級／類型／時窗的重複 `GatheringPoint` 去重。
 - 樣式 class：`.et-clock`、`.gathering-result-list`、`.gathering-result`、`.gathering-detail`、
-  `.gathering-point`、`.gathering-window`、`.gathering-list-row`、`.alarm-banner`、`.gathering-copy`。
+  `.gathering-point`、`.gathering-window`、`.gathering-list-row`、`.alarm-banner`、`.gathering-copy`、
+  `.gathering-map-popup`、`.gathering-map`、`.gathering-map__dot`、`.gathering-map__ring`。
 
 ## `src/logic.ts`（純函式，都有測試）
 

@@ -44,13 +44,12 @@ function statusText(row: ListRow): string {
   if (row.next === undefined) {
     return row.item.untimed ? "常時可採" : "目前沒有時窗";
   }
-  const weather = row.next.window.ephemeral ? " · 天氣需確認" : "";
   if (row.next.timing.open) {
-    return `現在可採（剩 ${formatCountdown(row.next.timing.msUntilEnd)}）${weather}`;
+    return `現在可採（剩 ${formatCountdown(row.next.timing.msUntilEnd)}）`;
   }
   return `下次 ${formatLocalClock(row.next.timing.startAt)}（${formatCountdown(
     row.next.timing.msUntilStart,
-  )}後）· ET ${formatEtClock(row.next.window.start)}${weather}`;
+  )}後）· ET ${formatEtClock(row.next.window.start)}`;
 }
 
 export function GatheringListView({
@@ -86,7 +85,7 @@ export function GatheringListView({
         <div>
           <h2>採集清單</h2>
           <p className="gathering-list-header__hint">
-            鬧鐘只在採集筆記頁面開著時運作（切到其他頁面就不會響）；開窗前 3 分鐘會有頁內提示與音效。
+            鬧鐘會在整個網站運作（只要分頁開著，切到配方／模擬頁也會響）；開窗前 3 分鐘會有頁內提示與音效。
             遊戲內指令使用 <code>/alarm ... et rp</code>，會在每個 ET 日重複。
           </p>
         </div>

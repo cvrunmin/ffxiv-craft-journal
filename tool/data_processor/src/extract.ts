@@ -50,6 +50,7 @@ export interface SheetBundle {
   readonly CraftAction: Sheet;
   readonly CraftType: Sheet;
   readonly EquipSlotCategory: Sheet;
+  readonly ExportedGatheringPoint: Sheet;
   readonly GathererCrafterLvAdjustTable: Sheet;
   readonly GatheringItem: Sheet;
   readonly GatheringPoint: Sheet;
@@ -63,6 +64,7 @@ export interface SheetBundle {
   readonly ItemFood: Sheet;
   readonly ItemLevel: Sheet;
   readonly ItemUICategory: Sheet;
+  readonly Map: Sheet;
   readonly Materia: Sheet;
   readonly NotebookDivision: Sheet;
   readonly NotebookDivisionCategory: Sheet;
@@ -376,6 +378,8 @@ export interface GatheringNotebookRecord {
   readonly id: number;
   readonly name: string;
   readonly division: number;
+  /** `GatheringSubCategory.GatheringType` (0–3). */
+  readonly gatheringType: number;
 }
 
 /** Search metadata for one gatherable item. */
@@ -406,6 +410,21 @@ export interface GatheringItemRecord {
   readonly notebooks: readonly GatheringNotebookRecord[];
 }
 
+/** Map image + marker for one gathering point. */
+export interface GatheringMapRecord {
+  /** `Map.Id`, e.g. `s1f1/00`; used as `/asset/map/<id>`. */
+  readonly id: string;
+  readonly name: string;
+  /** In-game map coordinates (0–100) shown to the player. */
+  readonly x: number;
+  readonly y: number;
+  /** Marker position in percent of the 2048×2048 composed map image. */
+  readonly imageX: number;
+  readonly imageY: number;
+  /** Marker radius in percent of the composed map image. */
+  readonly radius: number;
+}
+
 export interface GatheringPointRecord {
   /** GatheringType row id (0 採掘, 1 碎石, 2 採伐, 3 割草). */
   readonly gatheringType: number;
@@ -423,6 +442,8 @@ export interface GatheringPointRecord {
   readonly placeName: string;
   /** GatheringSubCategory row, when the point belongs to a notebook category. */
   readonly notebook: GatheringNotebookRecord | null;
+  /** Composed map + marker; null when the point has no exported coordinates. */
+  readonly map: GatheringMapRecord | null;
   /** Empty when the node is always available. */
   readonly windows: readonly GatheringWindow[];
 }
@@ -1075,6 +1096,61 @@ export function buildGathering(sheets: SheetBundle): Dataset["gathering"] {
     if (FISHING_GATHERING_TYPES.has(toInt(row.get("GatheringType")))) fishingBases.add(row.key);
   }
 
+  interface MapSource {
+    readonly id: string;
+    readonly territory: number;
+    readonly name: string;
+    readonly size: number;
+    readonly offsetX: number;
+    readonly offsetY: number;
+    readonly priority: number;
+    readonly priorityCategory: number;
+  }
+
+  const mapsByTerritory = new Map<number, MapSource[]>();
+  const mapsByName = new Map<string, MapSource[]>();
+  for (const row of sheets.Map.rows) {
+    if (row.get("IsEvent") === "True") continue;
+    const id = row.get("Id");
+    if (id === "" || id === "default/00") continue;
+    const mapTerritory = toInt(row.get("TerritoryType"));
+    if (mapTerritory === 0) continue;
+    const name = placeNameOf(toInt(row.get("PlaceName")));
+    const source: MapSource = {
+      id,
+      territory: mapTerritory,
+      name,
+      size: toInt(row.get("SizeFactor")),
+      offsetX: toInt(row.get("OffsetX")),
+      offsetY: toInt(row.get("OffsetY")),
+      priority: toInt(row.get("PriorityUI")),
+      priorityCategory: toInt(row.get("PriorityCategoryUI")),
+    };
+    const territoryList = mapsByTerritory.get(mapTerritory);
+    if (territoryList === undefined) mapsByTerritory.set(mapTerritory, [source]);
+    else territoryList.push(source);
+    if (name !== "") {
+      const nameList = mapsByName.get(name);
+      if (nameList === undefined) mapsByName.set(name, [source]);
+      else nameList.push(source);
+    }
+  }
+
+  const pickMap = (list: readonly MapSource[] | undefined): MapSource | undefined =>
+    list
+      ?.slice()
+      .sort(
+        (a, b) =>
+          b.priority - a.priority ||
+          b.priorityCategory - a.priorityCategory ||
+          a.id.localeCompare(b.id),
+      )[0];
+
+  // 929/939 are Diadem sub-territories without their own Map rows; fall back to
+  // the map with the same display name (雲冠群島 → 901's a2fx/00).
+  const mapFor = (territory: number, name: string): MapSource | undefined =>
+    pickMap(mapsByTerritory.get(territory)) ?? pickMap(mapsByName.get(name));
+
   interface MutableMeta {
     name: string;
     icon: number;
@@ -1132,7 +1208,12 @@ export function buildGathering(sheets: SheetBundle): Dataset["gathering"] {
     const notebookDivision = toInt(subCategoryRow?.get("Division"));
     const notebook: GatheringNotebookRecord | null =
       subCategoryRow !== undefined && notebookName !== ""
-        ? { id: subCategoryId, name: notebookName, division: notebookDivision }
+        ? {
+            id: subCategoryId,
+            name: notebookName,
+            division: notebookDivision,
+            gatheringType: toInt(subCategoryRow.get("GatheringType")),
+          }
         : null;
     // The open-world "重建伊修加爾德" nodes are gone from the game; only the
     // 雲冠群島 (Diadem) versions are still valid.
@@ -1185,6 +1266,36 @@ export function buildGathering(sheets: SheetBundle): Dataset["gathering"] {
 
     const gatheringType = toInt(baseRow.get("GatheringType"));
     const level = toInt(baseRow.get("GatheringLevel"));
+
+    const mapSource = mapFor(territory, territoryName);
+    const exported = sheets.ExportedGatheringPoint.row(baseRow.key);
+    let map: GatheringMapRecord | null = null;
+    if (mapSource !== undefined && exported !== undefined && mapSource.size > 0) {
+      const worldX = Number(exported.get("X"));
+      const worldY = Number(exported.get("Y"));
+      if (Number.isFinite(worldX) && Number.isFinite(worldY) && (worldX !== 0 || worldY !== 0)) {
+        // xivapi MapCoordinates.md: the 2048×2048 texture pixel is
+        //   (world + offset) / 100 * sizeFactor + 1024
+        // and the in-game coordinate is pixel / sizeFactor * 2 + 1.
+        // The marker must use the pixel percentage of the image, not the
+        // in-game 0–100 coordinate (they are not the same scale).
+        const pixel = (world: number, offset: number): number =>
+          ((world + offset) / 100) * mapSource.size + 1024;
+        const pixelX = pixel(worldX, mapSource.offsetX);
+        const pixelY = pixel(worldY, mapSource.offsetY);
+        map = {
+          id: mapSource.id,
+          name: mapSource.name === "" ? territoryName : mapSource.name,
+          x: (pixelX / mapSource.size) * 2 + 1,
+          y: (pixelY / mapSource.size) * 2 + 1,
+          imageX: (pixelX / 2048) * 100,
+          imageY: (pixelY / 2048) * 100,
+          radius:
+            (Math.max(0, toInt(exported.get("Radius"))) * mapSource.size) / 2048,
+        };
+      }
+    }
+
     points[String(point.key)] = {
       gatheringType,
       gatheringTypeName: sheets.GatheringType.row(gatheringType)?.get("Name") ?? "",
@@ -1195,6 +1306,7 @@ export function buildGathering(sheets: SheetBundle): Dataset["gathering"] {
       place,
       placeName,
       notebook,
+      map,
       windows,
     };
 
@@ -1271,8 +1383,9 @@ export function buildGathering(sheets: SheetBundle): Dataset["gathering"] {
       notebooks: [...record.notebooks.values()].sort(
         (a, b) =>
           a.division - b.division ||
-          a.name.localeCompare(b.name, "zh-Hant") ||
-          a.id - b.id,
+          a.gatheringType - b.gatheringType ||
+          a.id - b.id ||
+          a.name.localeCompare(b.name, "zh-Hant"),
       ),
     };
   }

@@ -2641,15 +2641,6 @@ code {
   font-size: 0.75rem;
 }
 
-.gathering-detail__warning {
-  margin: 0;
-  padding: 0.35rem 0.55rem;
-  border-left: 3px solid var(--danger);
-  background: rgb(178 59 59 / 8%);
-  color: var(--danger);
-  font-size: 0.78rem;
-}
-
 .gathering-detail__close {
   padding: 0.1rem 0.3rem;
   border: 0;
@@ -2739,6 +2730,23 @@ code {
 
 .gathering-point__place {
   font-size: 0.85rem;
+}
+
+.gathering-point__place--button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+
+.gathering-point__place--button:hover {
+  color: var(--accent);
 }
 
 .gathering-point__windows {
@@ -2935,10 +2943,75 @@ code {
   font-size: 0.8rem;
 }
 
+.gathering-map-popup {
+  width: min(48rem, calc(100vw - 2rem));
+  max-height: 90vh;
+}
+
+.gathering-map-popup__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.gathering-map-popup__header h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.gathering-map-popup__header p {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.gathering-map {
+  position: relative;
+  background: var(--code-bg);
+  line-height: 0;
+}
+
+.gathering-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gathering-map__dot {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px rgb(0 0 0 / 35%);
+  transform: translate(-50%, -50%);
+}
+
+.gathering-map__ring {
+  position: absolute;
+  aspect-ratio: 1;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: rgb(47 122 68 / 14%);
+  transform: translate(-50%, -50%);
+}
+
+.gathering-map-popup__hint {
+  margin: 0;
+  padding: 0.5rem 1rem 0.75rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
 .alarm-banners {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  margin-bottom: 1rem;
 }
 
 .alarm-banner {

@@ -15,6 +15,7 @@ function point(overrides: Partial<GatheringPointRecord> = {}): GatheringPointRec
     place: 381,
     placeName: "神意之地",
     notebook: null,
+    map: null,
     windows: [],
     ...overrides,
   };

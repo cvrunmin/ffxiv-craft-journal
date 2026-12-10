@@ -49,7 +49,7 @@ const items: GatheringSearchItem[] = [
     timed: true,
     untimed: false,
     territories: [{ id: 397, name: "庫爾札斯西部高地", parent: "庫爾札斯" }],
-    notebooks: [{ id: 2000, name: "礦物傳承錄・庫爾札斯篇", division: 2000 }],
+    notebooks: [{ id: 2000, name: "礦物傳承錄・庫爾札斯篇", division: 2000, gatheringType: 1 }],
   }),
   item({
     id: 3,
@@ -61,7 +61,7 @@ const items: GatheringSearchItem[] = [
     ephemeral: true,
     untimed: false,
     territories: [{ id: 1187, name: "奧闊帕恰山", parent: "尤卡圖拉爾" }],
-    notebooks: [{ id: 2200, name: "重建伊修加爾德・礦物資源", division: 2006 }],
+    notebooks: [{ id: 2200, name: "重建伊修加爾德・礦物資源", division: 2006, gatheringType: 1 }],
   }),
   item({
     id: 4,

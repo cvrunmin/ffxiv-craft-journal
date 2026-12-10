@@ -81,8 +81,8 @@
 3. 配方詳情頁（材料樹、數值面板）、專家配方求解與求解歷史尚未設計；HQ 材料初始品質已接，
    模擬器／自動求解在 `#/craft/sim`，配裝器在 `#/craft/gear`。設計參考見
    [../docs/crafting-ui-reference.md](../docs/crafting-ui-reference.md)。
-4. ~~採集筆記頁在沒有座標的前提下，要顯示到什麼程度~~ 已決定：只收一般開放世界節點，
-   顯示地圖／地名／類型／等級／ET 時窗，頁內鬧鐘（開窗前 3 分鐘）＋遊戲內 `/alarm ... et rp` 指令。
+4. ~~採集筆記頁在沒有座標的前提下，要顯示到什麼程度~~ 已決定：顯示地圖／地名／類型／等級／ET 時窗、
+   地圖標記（`ExportedGatheringPoint` + `Map`）、頁內鬧鐘（開窗前 3 分鐘）＋遊戲內 `/alarm ... et rp` 指令。
 5. 玩具箱頁的內容定義（目前只有佔位）。
 6. 是否要加 `404.html`／`robots.txt`／OG meta（部署到 GitHub Pages 時）。
 7. 測試是否要補 jsdom 渲染測試（曾提過，未做）。

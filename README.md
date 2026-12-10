@@ -14,6 +14,7 @@
 | 自動求解（單執行緒 wasm） | ✅ HQ／只求過／指定品質；含 HQ 材料初始品質；Worker 執行 |
 | 採集筆記（素材搜尋／採集清單） | ✅ 開放世界＋雲冠群島、筆記／父地圖篩選、ET 時鐘、時窗倒數、localStorage 清單 |
 | 採集鬧鐘 | ✅ 頁內提示＋音效（開窗前 3 分鐘）＋遊戲內 `/alarm ... et rp` 指令 |
+| 採集地圖 | ✅ `ExportedGatheringPoint` + `Map` 轉座標，xivapi 地圖＋標記 |
 
 ## 環境需求
 
@@ -69,11 +70,11 @@ tool/data_processor/     讀取 sheets/*.csv 的 Node 模組
 - `#/craft/gear` 配裝器：左右各六個部位（主手／頭部／身體／手臂／腿部／腳部；副手／耳部／頸部／腕部／右指／左指），可設定職業等級與 iLvl 範圍、選裝備、預設 HQ、鑲嵌魔晶石；也可切換「手動輸入」（互動式配裝停用）。專家之證 +20／+20／+15 會計入；每個職業的配置存在 `localStorage`，與模擬器共用。
 - `#/craft/sim` 模擬器：從配方列或宇宙探索展開的配方進入；角色數值與配裝器同步，可切手動輸入（不再加專家之證屬性）、選食物／藥水、HQ 材料初始品質。配裝器以 6×2 圖示格顯示，點擊開詳情；材料區把碎晶／水晶／晶簇放上方，其餘素材用普通／優質按鈕分配；點素材名稱可開啟來源 popup（製作／採集／市場）。配方名稱第三行顯示難度／品質／耐久；數值不足配方需求時顯示警告但仍可模擬。可交易成品在配方名旁有「繁中市場工具」新分頁連結，不可交易成品不顯示。製作狀態橫跨右側，動作／求解與手法／巨集並排；求解結果直接顯示在製作狀態與右側手法／巨集，steps 自動套用；「手動動作／自動求解」在動作面板切換；手動模式由 raphael-sim wasm 計算動作預覽與巨集；自動求解由 raphael-solver wasm 在 Worker 執行；「返回」回到上一頁。
 - `#/craft/wks` 宇宙探索：預設「渴望灣 + 木工」；星球、職業、任務類型全部展開（非下拉）。任務類型可選「全部」或 D／C／B／A／高難／高難+／時間限定／天氣限定／連續任務／緊急任務。星球 3、4 尚未開放，介面上不顯示。點任務列可展開對應配方，再點配方進模擬頁。
-- `#/gathering/search` 採集素材搜尋：名稱、採集類型、筆記（`GatheringSubCategory`，2000 起）、父地圖分組的地圖、等級區間、常時／限時／傳說、每頁 10／20／50 項；頁首有 `\ue0db` 前綴的 ET 時鐘；點一列展開該素材的採集點。
+- `#/gathering/search` 採集素材搜尋：名稱、採集類型、筆記（`GatheringSubCategory`，2000 起）、父地圖分組的地圖、等級區間、常時／限時／傳說、每頁 10／20／50 項；頁首有 `\ue0db` 前綴的 ET 時鐘；點一列展開該素材的採集點，採集點可開地圖標記。
 - `#/gathering/list` 採集清單：`localStorage` 持久化、依下一次時窗排序、現在可採 highlight、每項鬧鐘開關、複製遊戲內 `/alarm` 指令。
 - `#/gathering?item=<id>&name=<name>` 舊的材料 popup 連結，會直接選取該素材；`#/toys` 仍是佔位頁。
 
-搜尋頁只載入 `public/data/search-recipes.json`（約 1.8 MB）與 `search-wks.json`（約 290 KB），不會一次拉完整的 `recipes.json` / `items.json`。採集筆記只載入 `gathering-items.json`（約 309 KB）與 `gathering.json`（約 633 KB）。
+搜尋頁只載入 `public/data/search-recipes.json`（約 1.8 MB）與 `search-wks.json`（約 290 KB），不會一次拉完整的 `recipes.json` / `items.json`。採集筆記只載入 `gathering-items.json`（約 315 KB）與 `gathering.json`（約 1006 KB）。
 
 任務名稱裡的等級同步／HQ 圖示使用 FFXIV Lodestone 字型（`src/assets/FFXIV_Lodestone_SSF.woff`，`unicode-range: U+E020-E0DB`）。
 
@@ -149,7 +150,7 @@ pnpm data:inspect Recipe --row 36183 --sample 2
 | `gear.json` | `ItemLevel` 的屬性預算、每個部位可用的千分比、屬性名稱（屬性上限用） |
 | `level-sync.json` | 玩家等級 → 換算後的 `rlvl`（等級同步） |
 | `food.json` / `medicine.json` | 食物與藥品的效果（NQ/HQ 數值與上限） |
-| `gathering.json` | 採集點（地圖、父地圖、地名、類型、等級、筆記分類、ET 時窗、是否傳說）與道具 → 採集點索引；共 2,368 點／1,008 素材 |
+| `gathering.json` | 採集點（地圖、父地圖、地名、類型、等級、筆記分類、ET 時窗、是否傳說、地圖 id／座標／半徑）與道具 → 採集點索引；共 2,368 點／1,008 素材 |
 | `gathering-items.json` | 採集筆記搜尋用精簡目錄（1,008 筆）：名稱、圖示、iLvl、等級範圍、類型、常時／限時／傳說、地點／父地圖、筆記分類、點數 |
 | `wks.json` | 宇宙探索任務：名稱、階級（D/C/B/A/高難/高難+）、職業、產物、配方、時段／天氣需求、連續與緊急旗標 |
 | `notebook-divisions.json` | 筆記類型下拉選單的分組（52 個 NotebookDivision，同名者已合併） |
@@ -172,13 +173,15 @@ pnpm data:inspect Recipe --row 36183 --sample 2
 - 只排除 `TerritoryType = 1`（艾奧傑亞佔位：任務／活動／舊雲冠群島）。雲冠群島（901／929／939 等 Diadem 副本）是有效內容，會保留。
 - `GatheringSubCategory` 屬於「重建伊修加爾德」但地圖不是雲冠群島的點已失效，ETL 直接跳過（148 點）；雲冠群島內的重建素材保留。
 - 筆記篩選來自 `GatheringSubCategory`（列 2000 起）：類別名稱取 `FolkloreBook`，`Division` 作分組，`GatheringType` 仍由「採集類型」篩選。沒有分類的素材歸在「一般（未分類）」。
+- 搜尋結果排序：一般素材先按等級；有筆記分類的素材之後按 `GatheringSubCategory` 的 `Division` → `GatheringType` 0–3 → row id 排，對齊採集筆記。
 - 地圖下拉依 `TerritoryType.PlaceNameRegion`（父地圖）分組，`PlaceName` 是子地圖；同名的 Diadem 副本合併成一個「雲冠群島」選項。
 - 頁首顯示目前 ET 時鐘，時間前綴是 Lodestone 的 `\ue0db` 圖示。
 - 所有採集物已不再有 HQ，詳情頁不顯示「可 HQ／不可 HQ」。
 - 釣魚（`GatheringType = 5`）仍未收錄；魚類明細在未匯出的 `SpearfishingItem`。
 - 時間一律是 ET（艾歐澤亞時間）：1 ET 小時＝175 真實秒，1 ET 日＝70 真實分鐘，所以同一個時窗每 70 分鐘重開一次。`GatheringRarePopTimeTable` 的 `160` 是 HHMM 的「1:60」＝2 小時，不是 1.6 小時。
-- 傳說採集點的天氣需求不在 `GatheringPointTransient`（只有 `EphemeralStartTime`／`EphemeralEndTime`），所以 UI 只顯示時間窗並標「天氣需自行確認」。
-- 頁內鬧鐘只在採集筆記頁面開著時運作，開窗前 3 分鐘顯示 banner 並播放音效；沒有後端／Service Worker 推播。
+- `GatheringPointTransient` 沒有天氣需求欄位；傳說點只顯示時間窗，不顯示天氣資訊。
+- 採集位置地圖：`ExportedGatheringPoint` 的世界 `X/Y` 用 xivapi MapCoordinates 的 pixel 公式轉換；遊戲座標是 `pixel / sizeFactor * 2 + 1`，地圖標記則用 `pixel / 2048 * 100`（不是遊戲座標百分比）。用 `/asset/map/<Map.Id>` 顯示（例 `s1f1/00`）；929／939 的 Diadem fallback 到 `a2fx/00`。只顯示標記，不做導航。
+- 頁內鬧鐘在整個網站運作（`GatheringAlarmHost` 掛在 `App`，切到配方／模擬／配裝頁也會響）；開窗前 3 分鐘顯示 banner 並播放音效，沒有後端／Service Worker 推播。
 - 每個時窗提供一行遊戲內指令，例如 `/alarm "採集 水薄荷" et rp 0000 3 se04`。`rp` 會在每個 ET 日重複（Lodestone 寫「hourly」是錯的；實測是每到該 ET 時間響一次）。
 
 ### 等級同步與模擬參數

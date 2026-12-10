@@ -72,10 +72,12 @@
 | 2026-12 | 採集筆記加筆記篩選與父地圖分組 | 筆記用 `GatheringSubCategory.FolkloreBook`（列 2000 起，`Division` 分組）；地圖用 `PlaceNameRegion` 作 optgroup；**現行** |
 | 2026-12 | 採集頁加 `\ue0db` ET 時鐘 | 用 `eorzeaHours`／`formatEtNow`；時間前綴 U+E0DB；**現行** |
 | 2026-12 | 採集物不再顯示 HQ | 遊戲已移除採集物 HQ；詳情頁只顯示 iLvl 與地點數；**現行** |
-| 2026-12 | 採集搜尋另出 `gathering-items.json`（1,008 筆） | 列表頁不載 3.0 MB 的 `items.json`；索引約 309 KB；**現行** |
-| 2026-12 | 採集鬧鐘用頁內提示＋音效，開窗前 3 分鐘 | 使用者指定不要瀏覽器 Notification；只在採集頁面開著時運作；沒有後端；**現行** |
+| 2026-12 | 採集點地圖用 ExportedGatheringPoint + Map | 世界 X/Y 用 MapCoordinates pixel 公式；遊戲座標與圖片百分比分開（`imageX/imageY`）；xivapi `/asset/map/<Map.Id>`；929／939 fallback a2fx/00；只顯示、不導航；**現行** |
+| 2026-12 | 採集搜尋另出 `gathering-items.json`（1,008 筆） | 列表頁不載 3.0 MB 的 `items.json`；索引約 315 KB；**現行** |
+| 2026-12 | 採集鬧鐘用頁內提示＋音效，開窗前 3 分鐘 | 使用者指定不要瀏覽器 Notification；`GatheringAlarmHost` 掛在 `App`，跨頁運作；沒有後端；**現行** |
+| 2026-12 | 採集搜尋排序對齊 GatheringNotebook | 一般素材先按等級；筆記素材按 `GatheringSubCategory.Division` → `GatheringType` 0–3 → row id；**現行** |
 | 2026-12 | 遊戲內鬧鐘指令用 ET + `rp` | `/alarm "..." et rp HHMM 3 se04`，每個時窗一行；Lodestone 寫「hourly」是錯的，實測是每到該 ET 時間響一次；**現行** |
-| 2026-12 | 傳說採集點只顯示時間窗、標「天氣需自行確認」 | `GatheringPointTransient` 沒有天氣需求；不引入外部天氣資料；**現行** |
+| 2026-12 | 傳說採集點只顯示時間窗、不顯示天氣 | `GatheringPointTransient` 沒有天氣需求；不引入外部天氣資料；**現行** |
 
 ## 被推翻／不要再用的做法
 

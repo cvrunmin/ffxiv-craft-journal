@@ -20,6 +20,7 @@ const SHEET_NAMES = [
   "CraftAction",
   "CraftType",
   "EquipSlotCategory",
+  "ExportedGatheringPoint",
   "GathererCrafterLvAdjustTable",
   "GatheringItem",
   "GatheringPoint",
@@ -33,6 +34,7 @@ const SHEET_NAMES = [
   "ItemFood",
   "ItemLevel",
   "ItemUICategory",
+  "Map",
   "Materia",
   "NotebookDivision",
   "NotebookDivisionCategory",
@@ -269,6 +271,24 @@ test("gathering data covers open-world and Diadem points", () => {
     assert.ok(point.territoryName.length > 0, `point ${pointId} map name`);
     assert.ok(point.parentName.length > 0, `point ${pointId} parent map`);
     assert.ok(point.placeName.length > 0, `point ${pointId} place name`);
+    assert.ok(point.map !== null, `point ${pointId} map`);
+    assert.ok((point.map?.id ?? "").includes("/"), `point ${pointId} map id`);
+    assert.ok(
+      point.map !== null &&
+        point.map.x >= 0 &&
+        point.map.x <= 100 &&
+        point.map.y >= 0 &&
+        point.map.y <= 100,
+      `point ${pointId} map coordinates`,
+    );
+    assert.ok(
+      point.map !== null &&
+        point.map.imageX >= 0 &&
+        point.map.imageX <= 100 &&
+        point.map.imageY >= 0 &&
+        point.map.imageY <= 100,
+      `point ${pointId} map image coordinates`,
+    );
     if (point.notebook?.name.startsWith("重建伊修加爾德")) {
       assert.equal(
         point.territoryName,
@@ -291,20 +311,63 @@ test("gathering data covers open-world and Diadem points", () => {
   assert.ok(dataset.gathering.meta["29910"] !== undefined, "第二期重建用素材 is in the Diadem");
   // Items that have both normal and generic points keep the normal ones.
   assert.ok(dataset.gathering.meta["2"] !== undefined, "火之碎晶 has normal points");
+
+  // Dalamud's map formula: 0.02 * offset + 2048 / size + 0.02 * world + 1.
+  const morDhona = dataset.gathering.points["31003"]?.map;
+  assert.equal(morDhona?.id, "l1f1/01");
+  assert.ok((morDhona?.x ?? 0) > 31 && (morDhona?.x ?? 0) < 33, "Mor Dhona map X");
+  assert.ok((morDhona?.y ?? 0) > 13 && (morDhona?.y ?? 0) < 15, "Mor Dhona map Y");
+  assert.ok(
+    (morDhona?.imageX ?? 0) > 70 && (morDhona?.imageX ?? 0) < 80,
+    "Mor Dhona image X",
+  );
+  assert.ok(
+    (morDhona?.imageY ?? 0) > 25 && (morDhona?.imageY ?? 0) < 35,
+    "Mor Dhona image Y",
+  );
+
+  // 929/939 have no Map row of their own; they fall back to 901's a2fx/00.
+  const diadem = Object.values(dataset.gathering.points).find(
+    (point) => point.territory === 929,
+  );
+  assert.equal(diadem?.map?.id, "a2fx/00");
 });
 
-test("gathering search list is sorted by level and names", () => {
+test("gathering search list follows notebook order after general items", () => {
   const list = buildGatheringSearchList(dataset);
   assert.equal(list.length, Object.keys(dataset.gathering.meta).length);
-  for (let i = 1; i < list.length; i += 1) {
-    assert.ok(list[i - 1]!.minLevel <= list[i]!.minLevel, `index ${i} level order`);
-  }
-  for (const item of list) {
+
+  let seenNotebook = false;
+  let previousGeneral: (typeof list)[number] | undefined;
+  let previousBook: (typeof list)[number]["notebooks"][number] | undefined;
+  for (const [index, item] of list.entries()) {
+    const book = item.notebooks[0];
+    if (book === undefined) {
+      assert.equal(seenNotebook, false, `general item ${index} must come first`);
+      if (previousGeneral !== undefined) {
+        assert.ok(
+          previousGeneral.minLevel <= item.minLevel,
+          `general level order at ${index}`,
+        );
+      }
+      previousGeneral = item;
+    } else {
+      seenNotebook = true;
+      if (previousBook !== undefined) {
+        const order =
+          previousBook.division - book.division ||
+          previousBook.gatheringType - book.gatheringType ||
+          previousBook.id - book.id;
+        assert.ok(order <= 0, `notebook order at ${index}`);
+      }
+      previousBook = book;
+    }
     assert.ok(item.id > 0);
     assert.ok(item.name.length > 0);
     assert.ok(item.territories.length > 0);
     assert.ok(item.types.length > 0);
   }
+  assert.ok(seenNotebook, "the special notebook categories must be present");
 });
 
 test("gear caps are defined for every slot and stat", () => {

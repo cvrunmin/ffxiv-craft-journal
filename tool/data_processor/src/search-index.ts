@@ -60,12 +60,26 @@ export interface GatheringSearchItem extends GatheringItemRecord {
 export function buildGatheringSearchList(dataset: Dataset): GatheringSearchItem[] {
   return Object.entries(dataset.gathering.meta)
     .map(([id, meta]) => ({ id: Number(id), ...meta }))
-    .sort(
-      (a, b) =>
+    .sort((a, b) => {
+      // General items first, by level; then the special notebook categories in
+      // GatheringSubCategory order (Division → GatheringType 0–3 → row id).
+      const aBook = a.notebooks[0];
+      const bBook = b.notebooks[0];
+      if (aBook === undefined && bBook !== undefined) return -1;
+      if (aBook !== undefined && bBook === undefined) return 1;
+      if (aBook !== undefined && bBook !== undefined) {
+        const notebookOrder =
+          aBook.division - bBook.division ||
+          aBook.gatheringType - bBook.gatheringType ||
+          aBook.id - bBook.id;
+        if (notebookOrder !== 0) return notebookOrder;
+      }
+      return (
         a.minLevel - b.minLevel ||
         a.name.localeCompare(b.name, "zh-Hant") ||
-        a.id - b.id,
-    );
+        a.id - b.id
+      );
+    });
 }
 
 /** Recipe data needed by the simulator; kept out of the search-page payload. */

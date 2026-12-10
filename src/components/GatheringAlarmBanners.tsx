@@ -31,7 +31,7 @@ export function GatheringAlarmBanners({
                 {alarm.point.point.territoryName} · {alarm.point.point.placeName}
               </span>
               <span className="alarm-banner__window">
-                {alarm.window.ephemeral ? "傳說採集點（天氣需自行確認）" : "限時採集點"} ·{" "}
+                {alarm.window.ephemeral ? "傳說採集點" : "限時採集點"} ·{" "}
                 {formatWindow(alarm.window)}
               </span>
               <span className="alarm-banner__time">

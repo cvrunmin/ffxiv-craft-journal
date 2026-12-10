@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 import { iconUrl } from "../logic.ts";
 import { groupPointsByTerritory, type GatheringPointEntry } from "../gathering/data.ts";
 import {
@@ -15,6 +17,7 @@ import {
 import { unlockAlarmAudio } from "../gathering/useGatheringAlarms.ts";
 import type { GatheringSearchItem } from "../types.ts";
 import { CopyButton } from "./CopyButton.tsx";
+import { GatheringMapPopup } from "./GatheringMapPopup.tsx";
 
 interface GatheringItemDetailProps {
   readonly item: GatheringSearchItem;
@@ -29,10 +32,12 @@ function PointRow({
   item,
   entry,
   now,
+  onShowMap,
 }: {
   readonly item: GatheringSearchItem;
   readonly entry: GatheringPointEntry;
   readonly now: number;
+  readonly onShowMap: (entry: GatheringPointEntry) => void;
 }) {
   const { point } = entry;
   const commands = inGameAlarmCommands(item.name, entry);
@@ -43,7 +48,18 @@ function PointRow({
       <div className="gathering-point__head">
         <span className="gathering-point__level">Lv.{point.level}</span>
         <span className="gathering-point__type">{point.gatheringTypeName}</span>
-        <span className="gathering-point__place">{point.placeName}</span>
+        {point.map !== null ? (
+          <button
+            type="button"
+            className="gathering-point__place gathering-point__place--button"
+            title="查看地圖"
+            onClick={() => onShowMap(entry)}
+          >
+            {point.placeName}
+          </button>
+        ) : (
+          <span className="gathering-point__place">{point.placeName}</span>
+        )}
         {ephemeral ? (
           <span className="gathering-badge gathering-badge--ephemeral">傳說</span>
         ) : point.windows.length > 0 ? (
@@ -83,6 +99,15 @@ function PointRow({
       </div>
 
       <div className="gathering-point__actions">
+        {point.map !== null ? (
+          <button
+            type="button"
+            className="gathering-copy"
+            onClick={() => onShowMap(entry)}
+          >
+            查看地圖
+          </button>
+        ) : null}
         {commands.length > 0 ? (
           <CopyButton
             text={commands.join("\n")}
@@ -111,6 +136,10 @@ export function GatheringItemDetail({
   onTrackedChange,
   onClose,
 }: GatheringItemDetailProps) {
+  const [mapEntry, setMapEntry] = useState<GatheringPointEntry | null>(null);
+  useEffect(() => {
+    setMapEntry(null);
+  }, [item.id]);
   const isTracked = tracked.some((entry) => entry.id === item.id);
   const groups = groupPointsByTerritory(points);
   const timedCount = points.filter((entry) => entry.point.windows.length > 0).length;
@@ -168,14 +197,6 @@ export function GatheringItemDetail({
         可直接貼到聊天室或設成巨集。
       </p>
 
-      {points.some((entry) =>
-        entry.point.windows.some((window) => window.ephemeral),
-      ) ? (
-        <p className="gathering-detail__warning">
-          傳說採集點除了時窗還需要符合天氣；目前資料沒有天氣需求，請在遊戲內自行確認。
-        </p>
-      ) : null}
-
       {points.length === 0 ? (
         <p className="notice">這個素材沒有一般採集點。</p>
       ) : (
@@ -188,13 +209,27 @@ export function GatheringItemDetail({
               </h4>
               <ul className="gathering-point-list">
                 {group.points.map((entry) => (
-                  <PointRow item={item} entry={entry} now={now} key={entry.id} />
+                  <PointRow
+                    item={item}
+                    entry={entry}
+                    now={now}
+                    key={entry.id}
+                    onShowMap={setMapEntry}
+                  />
                 ))}
               </ul>
             </section>
           ))}
         </div>
       )}
+
+      {mapEntry !== null ? (
+        <GatheringMapPopup
+          item={item}
+          entry={mapEntry}
+          onClose={() => setMapEntry(null)}
+        />
+      ) : null}
     </section>
   );
 }

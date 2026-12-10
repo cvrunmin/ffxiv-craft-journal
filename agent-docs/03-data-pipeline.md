@@ -55,6 +55,9 @@ sheet.row(36183)?.get("ItemResult");
 
 - `buildRecipeSearchList`：`{ id, item, name, icon, rlvl, job, jobLevel, stars, notebook, displayPriority }`，
   排序 `jobLevel asc → stars asc → rlvl asc → id asc`。
+- 採集搜尋 `buildGatheringSearchList`：一般素材（無筆記）先按 `minLevel → name → id`；
+  有筆記分類的素材之後按 `GatheringSubCategory.Division → GatheringType → row id`，
+  同分類再按 `minLevel → name → id`。
 - `buildSimRecipeList`：模擬頁專用的配方清單（含三個 factor、`requiredQuality`、`expert`、
   `maxLevelScaling`、材料 id／數量），獨立成 `sim-recipes.json`，避免搜尋頁多載。
 - `buildSimIngredientItems`：所有配方材料用到的 item metadata（名稱、圖示、iLvl、可否 HQ），
@@ -84,8 +87,8 @@ sheet.row(36183)?.get("ItemResult");
 | `gear-items.json` | ~570 KB | 配裝器目錄：2,227 件工匠可用裝備、職業 flags、NQ/HQ 屬性、鑲嵌上限 |
 | `level-sync.json` | 小 | 玩家等級 → 換算 `rlvl` |
 | `food.json` / `medicine.json` | 小 | 食物／藥品效果（iLvl、NQ/HQ、上限）；下拉按 iLvl 降冪 |
-| `gathering.json` | ~633 KB | 採集點（地圖、父地圖、地名、類型、等級、筆記分類、ET 時窗、`ephemeral`）＋道具 → 採集點索引；2,368 點／1,008 素材 |
-| `gathering-items.json` | ~309 KB | 採集筆記搜尋清單（1,008 筆）：名稱、圖示、iLvl、等級範圍、類型、常時／限時／傳說、地點／父地圖、筆記分類、點數 |
+| `gathering.json` | ~1006 KB | 採集點（地圖、父地圖、地名、類型、等級、筆記分類、ET 時窗、`ephemeral`、Map id／座標／半徑）＋道具 → 採集點索引；2,368 點／1,008 素材 |
+| `gathering-items.json` | ~315 KB | 採集筆記搜尋清單（1,008 筆）：名稱、圖示、iLvl、等級範圍、類型、常時／限時／傳說、地點／父地圖、筆記分類、點數 |
 | `wks.json` | ~192 KB | 宇宙探索任務 |
 | `notebook-divisions.json` | ~4 KB | 筆記類型下拉選單（52 個，同名已合併） |
 | `sim-recipes.json` | ~5.8 MB | 模擬頁配方：id、名稱、圖示、職業、rlvl、三個 factor、必要品質、專家、等級同步、必要作業／加工、是否不可交易、材料 id／數量 |

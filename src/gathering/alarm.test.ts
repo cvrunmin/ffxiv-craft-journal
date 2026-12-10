@@ -16,6 +16,7 @@ function point(windows: { start: number; end: number; ephemeral?: boolean }[]): 
     place: 381,
     placeName: "神意之地",
     notebook: null,
+    map: null,
     windows: windows.map((window) => ({ ephemeral: false, ...window })),
   };
 }

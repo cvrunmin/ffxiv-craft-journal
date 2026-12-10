@@ -34,13 +34,13 @@
 | 配方搜尋頁（篩選、排序、分頁、圖示） | ✅ |
 | 宇宙探索（WKS）任務搜尋頁 | ✅ |
 | 綠色導覽列＋子頁籤＋亮／暗主題 | ✅ |
-| 採集筆記頁 | ✅ 素材搜尋、筆記／父地圖篩選、ET 時鐘、採集點詳情、採集清單 |
+| 採集筆記頁 | ✅ 素材搜尋、筆記／父地圖篩選、ET 時鐘、採集點詳情、地圖標記、採集清單 |
 | 玩具箱頁 | ⏳ 佔位頁 |
 | 配裝器（12 槽、HQ、鑲嵌、localStorage） | ✅ |
 | 配方詳情（材料／數值） | ⏳ 未開始 |
 | 模擬器（手動加動作、raphael wasm 預覽） | ✅ |
 | Raphael 求解（單執行緒 wasm + Worker） | ✅ HQ／只求過／指定品質；含 HQ 材料初始品質 |
-| 採集鬧鐘、採集清單 | ✅ 頁內提示＋音效、localStorage、遊戲內 `/alarm` 指令 |
+| 採集鬧鐘、採集清單 | ✅ 跨頁頁內提示＋音效、localStorage、遊戲內 `/alarm` 指令 |
 
 ## 目錄
 
@@ -103,6 +103,6 @@ agent-docs/                 本知識庫
 
 - `items.json` 約 3.0 MB、`recipes.json` 約 5.4 MB（**前端不要載入**）
 - `search-recipes.json` 約 1.8 MB（13,074 筆）、`search-wks.json` 約 290 KB（760 筆）
-- `gathering.json` 約 633 KB（2,368 點）、`gathering-items.json` 約 309 KB（1,008 筆）
+- `gathering.json` 約 1006 KB（2,368 點）、`gathering-items.json` 約 315 KB（1,008 筆）
 - 全部 `public/data/*.json` 合計約 19 MB
 - 筆數：items 14,827／recipes 13,074／gathering points 2,368／gathering items 1,008／WKS 760／notebook divisions 52

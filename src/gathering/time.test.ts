@@ -31,6 +31,7 @@ function makePoint(windows: GatheringWindow[]): GatheringPointRecord {
     place: 381,
     placeName: "神意之地",
     notebook: null,
+    map: null,
     windows,
   };
 }

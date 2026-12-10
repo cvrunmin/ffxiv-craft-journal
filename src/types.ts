@@ -209,6 +209,21 @@ export interface GatheringNotebook {
   readonly id: number;
   readonly name: string;
   readonly division: number;
+  /** `GatheringSubCategory.GatheringType` (0–3). */
+  readonly gatheringType: number;
+}
+
+export interface GatheringMapRecord {
+  readonly id: string;
+  readonly name: string;
+  /** In-game map coordinates in 0–100. */
+  readonly x: number;
+  readonly y: number;
+  /** Marker position in percent of the 2048×2048 map image. */
+  readonly imageX: number;
+  readonly imageY: number;
+  /** Marker radius in percent of the map image. */
+  readonly radius: number;
 }
 
 export interface GatheringPointRecord {
@@ -222,6 +237,7 @@ export interface GatheringPointRecord {
   readonly place: number | null;
   readonly placeName: string;
   readonly notebook: GatheringNotebook | null;
+  readonly map: GatheringMapRecord | null;
   readonly windows: readonly GatheringWindow[];
 }
 
